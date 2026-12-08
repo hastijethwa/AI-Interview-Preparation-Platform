@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analysis</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: 35px auto;
+        }
+
+        /* HEADER */
+        .header {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #23439b;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        /* CARDS */
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: #23439b;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        /* CANDIDATE */
+        .candidate-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .info-box {
+            background: #f7f9fc;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #6b7280;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #111827;
+            word-break: break-word;
+        }
+
+        /* ATS SCORE */
+        .ats-section {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #23439b 0deg,
+                #23439b 342deg,
+                #e5e7eb 342deg,
+                #e5e7eb 360deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-inner {
+            width: 145px;
+            height: 145px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .score-number {
+            font-size: 42px;
+            font-weight: bold;
+            color: #23439b;
+        }
+
+        .score-label {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .score-description {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .score-description h2 {
+            color: #111827;
+            margin-bottom: 10px;
+        }
+
+        .score-description p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .excellent {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 7px 13px;
+            background: #ecfdf5;
+            color: #047857;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        /* QUALITY GRID */
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .quality-box {
+            background: #f7f9fc;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .quality-box h3 {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 10px;
+        }
+
+        .quality-score {
+            font-size: 25px;
+            font-weight: bold;
+            color: #23439b;
+        }
+
+        .progress {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #23439b;
+            border-radius: 10px;
+        }
+
+        /* CONTENT BREAKDOWN */
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .breakdown-box {
+            background: #f7f9fc;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .breakdown-box h4 {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .breakdown-box strong {
+            font-size: 20px;
+            color: #23439b;
+        }
+
+        /* LISTS */
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 8px 12px;
+            border-radius: 20px;
+            background: #eef4ff;
+            color: #23439b;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .matched {
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .missing {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        /* SECTIONS */
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .section-item {
+            padding: 15px;
+            background: #f7f9fc;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        /* STRENGTHS */
+        .strength-item {
+            background: #ecfdf5;
+            color: #065f46;
+            padding: 13px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* SUGGESTIONS */
+        .suggestion-item {
+            background: #fff7ed;
+            color: #92400e;
+            padding: 13px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* INTERVIEW CTA */
+        .interview-card {
+            background: linear-gradient(
+                135deg,
+                #23439b,
+                #3157bd
+            );
+            color: white;
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(35,67,155,0.20);
+        }
+
+        .interview-card h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .interview-card p {
+            color: #e5e7eb;
+            line-height: 1.6;
+            max-width: 800px;
+            margin-bottom: 20px;
+        }
+
+        .interview-button {
+            display: inline-block;
+            text-decoration: none;
+            background: white;
+            color: #23439b;
+            padding: 13px 22px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .interview-button:hover {
+            background: #eef2ff;
+            transform: translateY(-2px);
+        }
+
+        /* BOTTOM BUTTON */
+        .bottom-actions {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0 50px;
+        }
+
+        .analyze-button {
+            display: inline-block;
+            text-decoration: none;
+            background: #23439b;
+            color: white;
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .analyze-button:hover {
+            background: #1c357c;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+
+            .quality-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .breakdown-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .candidate-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 95%;
+            }
+
+            .quality-grid,
+            .breakdown-grid,
+            .section-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .score-inner {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="header">
+
+        <h1>🤖 AI Resume Analysis</h1>
+
+        <p>
+            Intelligent ATS and Resume Quality Analysis
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         CANDIDATE PROFILE
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            👤 Candidate Profile
+        </h2>
+
+        <div class="candidate-grid">
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Name
+                </div>
+
+                <div class="info-value">
+                    {{ name }}
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Email
+                </div>
+
+                <div class="info-value">
+                    {{ email }}
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Target Job Role
+                </div>
+
+                <div class="info-value">
+                    {{ job_role }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ATS SCORE
+         ===================================================== -->
+
+    <div class="card">
+
+        <div class="ats-section">
+
+            <div class="score-circle">
+
+                <div class="score-inner">
+
+                    <div class="score-number">
+                        {{ ats_score }}
+                    </div>
+
+                    <div class="score-label">
+                        OUT OF 100
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="score-description">
+
+                <h2>
+                    ATS Compatibility Score
+                </h2>
+
+                <p>
+                    Your resume has been analyzed for ATS compatibility,
+                    relevant skills, resume structure, content quality,
+                    formatting, and job-specific keywords.
+                </p>
+
+                {% if ats_score >= 85 %}
+
+                    <span class="excellent">
+                        Excellent Resume Strength
+                    </span>
+
+                {% elif ats_score >= 70 %}
+
+                    <span class="excellent">
+                        Good Resume Strength
+                    </span>
+
+                {% else %}
+
+                    <span class="excellent">
+                        Resume Can Be Improved
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RESUME QUALITY
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            📈 Resume Quality Analysis
+        </h2>
+
+        <div class="quality-grid">
+
+
+            <div class="quality-box">
+
+                <h3>
+                    Content Quality
+                </h3>
+
+                <div class="quality-score">
+                    {{ content_score }}/20
+                </div>
+
+                <div class="progress">
+
+                    <div
+                        class="progress-bar"
+                        style="width: {{ content_score|add:'0' }}0%;"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="quality-box">
+
+                <h3>
+                    Formatting
+                </h3>
+
+                <div class="quality-score">
+                    {{ formatting_score }}/20
+                </div>
+
+                <div class="progress">
+
+                    <div
+                        class="progress-bar"
+                        style="width: 100%;"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="quality-box">
+
+                <h3>
+                    Resume Length
+                </h3>
+
+                <div class="quality-score">
+                    {{ word_count }}
+                </div>
+
+                <p style="color:#6b7280; margin-top:6px;">
+                    words
+                </p>
+
+                <p style="color:#047857; margin-top:8px; font-weight:bold;">
+                    {{ length_status }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CONTENT QUALITY BREAKDOWN
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            📝 Content Quality Breakdown
+        </h2>
+
+        <div class="breakdown-grid">
+
+
+            <div class="breakdown-box">
+
+                <h4>
+                    Action-Oriented Language
+                </h4>
+
+                <strong>
+                    {{ action_score }}/5
+                </strong>
+
+            </div>
+
+
+            <div class="breakdown-box">
+
+                <h4>
+                    Quantifiable Achievements
+                </h4>
+
+                <strong>
+                    {{ quantity_score }}/5
+                </strong>
+
+            </div>
+
+
+            <div class="breakdown-box">
+
+                <h4>
+                    Project & Content Quality
+                </h4>
+
+                <strong>
+                    {{ project_score }}/5
+                </strong>
+
+            </div>
+
+
+            <div class="breakdown-box">
+
+                <h4>
+                    Impact & Results
+                </h4>
+
+                <strong>
+                    {{ impact_score }}/3
+                </strong>
+
+            </div>
+
+
+            <div class="breakdown-box">
+
+                <h4>
+                    Professional Language
+                </h4>
+
+                <strong>
+                    {{ professional_score }}/2
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ACTION VERBS
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            ⚡ Action Verbs
+        </h2>
+
+        {% if action_verbs %}
+
+        <div class="tag-container">
+
+            {% for verb in action_verbs %}
+
+                <span class="tag">
+                    ✓ {{ verb }}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p style="color:#6b7280;">
+            No strong action verbs detected.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         TECHNICAL SKILLS
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            🛠️ Technical Skills Detected
+        </h2>
+
+        <div class="tag-container">
+
+            {% for skill in skills %}
+
+                <span class="tag">
+                    🛠️ {{ skill }}
+                </span>
+
+            {% empty %}
+
+                <p style="color:#6b7280;">
+                    No technical skills detected.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         JOB KEYWORDS
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            🎯 Job-Specific Keyword Analysis
+        </h2>
+
+
+        <h3 style="color:#047857; margin-bottom:12px;">
+            ✅ Matched Keywords
+        </h3>
+
+        <div class="tag-container" style="margin-bottom:22px;">
+
+            {% for keyword in matched_keywords %}
+
+                <span class="tag matched">
+                    ✓ {{ keyword }}
+                </span>
+
+            {% empty %}
+
+                <p style="color:#6b7280;">
+                    No matching keywords detected.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <h3 style="color:#c2410c; margin-bottom:12px;">
+            ⚠️ Missing Keywords
+        </h3>
+
+        <div class="tag-container">
+
+            {% for keyword in missing_keywords %}
+
+                <span class="tag missing">
+                    {{ keyword }}
+                </span>
+
+            {% empty %}
+
+                <p style="color:#047857;">
+                    🎉 No important keywords are missing.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RESUME SECTIONS
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            📋 Resume Sections
+        </h2>
+
+        <div class="section-grid">
+
+            {% for section, found in sections.items %}
+
+                <div class="section-item">
+
+                    {% if found %}
+
+                        <span style="color:#047857;">
+                            ✅
+                        </span>
+
+                    {% else %}
+
+                        <span style="color:#dc2626;">
+                            ❌
+                        </span>
+
+                    {% endif %}
+
+                    {{ section|title }}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CONTACT INFORMATION
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            📞 Contact Information
+        </h2>
+
+        <div class="section-grid">
+
+            <div class="section-item">
+
+                {% if email_found %}
+
+                    <span style="color:#047857;">
+                        ✅
+                    </span>
+
+                    Email Found
+
+                {% else %}
+
+                    <span style="color:#dc2626;">
+                        ❌
+                    </span>
+
+                    Email Not Found
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="section-item">
+
+                {% if phone_found %}
+
+                    <span style="color:#047857;">
+                        ✅
+                    </span>
+
+                    Phone Found
+
+                {% else %}
+
+                    <span style="color:#dc2626;">
+                        ❌
+                    </span>
+
+                    Phone Not Found
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RESUME STRENGTHS
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            💪 Resume Strengths
+        </h2>
+
+        {% for strength in strengths %}
+
+            <div class="strength-item">
+                ⭐ {{ strength }}
+            </div>
+
+        {% empty %}
+
+            <p style="color:#6b7280;">
+                No major strengths were automatically detected.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- =====================================================
+         SMART RECOMMENDATIONS
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            💡 Smart Improvement Recommendations
+        </h2>
+
+        {% for suggestion in suggestions %}
+
+            <div class="suggestion-item">
+                💡 {{ suggestion }}
+            </div>
+
+        {% empty %}
+
+            <p style="color:#047857;">
+                🎉 Your resume looks good based on the current checks!
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- =====================================================
+         RESUME IMPROVEMENT GUIDE
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            📄 Resume Improvement Guide
+        </h2>
+
+        {% if content_suggestions %}
+
+            {% for suggestion in content_suggestions %}
+
+                <div class="suggestion-item">
+                    💡 {{ suggestion }}
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p style="color:#047857;">
+                🎉 Your resume demonstrates strong and well-structured
+                content.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         INTERVIEW PREPARATION CTA
+         ===================================================== -->
+
+    <div class="interview-card">
+
+        <h2>
+            🎯 Continue Your Interview Preparation
+        </h2>
+
+        <p>
+            Your resume analysis is complete. Now prepare for your
+            <strong>{{ job_role }}</strong> interview using
+            AI-powered questions based on your resume, skills,
+            projects and selected job role.
+        </p>
+
+
+        {% if resume %}
+
+            <a
+                href="{% url 'interview_home' %}?resume_id={{ resume.id }}"
+                class="interview-button"
+            >
+                🚀 Start AI Interview Preparation
+            </a>
+
+        {% else %}
+
+            <a
+                href="{% url 'interview_home' %}"
+                class="interview-button"
+            >
+                🚀 Start AI Interview Preparation
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         ANALYZE ANOTHER RESUME
+         ===================================================== -->
+
+    <div class="bottom-actions">
+
+        <a
+            href="/"
+            class="analyze-button"
+        >
+            🔄 Analyze Another Resume
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

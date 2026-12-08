@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Interview</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #23439b;
+            color: white;
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 22px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(35, 67, 155, 0.20);
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 15px;
+            opacity: 0.95;
+        }
+
+        /* CANDIDATE */
+
+        .candidate-card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 22px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0, 0, 0, 0.06);
+        }
+
+        .candidate-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .info-box {
+            background: #f7f9fc;
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: #6b7280;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #111827;
+        }
+
+        /* INTERVIEW */
+
+        .interview-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0, 0, 0, 0.06);
+        }
+
+        /* PROGRESS */
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .question-counter {
+            font-size: 17px;
+            font-weight: bold;
+            color: #23439b;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #23439b;
+            border-radius: 20px;
+
+            transition:
+                width 0.3s ease;
+        }
+
+        /* QUESTION */
+
+        .question-section {
+            margin-bottom: 25px;
+        }
+
+        .question-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .question-label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #6b7280;
+            text-transform: uppercase;
+        }
+
+        .difficulty {
+            padding: 6px 13px;
+            border-radius: 20px;
+            background: #eef4ff;
+            color: #23439b;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #111827;
+            font-weight: 600;
+        }
+
+        /* ANSWER */
+
+        .answer-section {
+            margin-top: 25px;
+        }
+
+        .answer-label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #374151;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 190px;
+            resize: vertical;
+            padding: 16px;
+
+            border:
+                1px solid #d1d5db;
+
+            border-radius: 12px;
+            font-size: 15px;
+            line-height: 1.6;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+        textarea:focus {
+            border-color: #23439b;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(35, 67, 155, 0.10);
+        }
+
+        textarea::placeholder {
+            color: #9ca3af;
+        }
+
+        /* BUTTONS */
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .button {
+            border: none;
+            padding: 13px 24px;
+            border-radius: 10px;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .previous-button {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .previous-button:hover {
+            background: #d1d5db;
+        }
+
+        .next-button {
+            background: #23439b;
+            color: white;
+        }
+
+        .next-button:hover {
+            background: #1c357c;
+        }
+
+        .submit-button {
+            background: #15803d;
+            color: white;
+        }
+
+        .submit-button:hover {
+            background: #166534;
+        }
+
+        /* NOTICE */
+
+        .notice {
+            margin-top: 20px;
+            padding: 14px;
+
+            background: #eef4ff;
+
+            border-left:
+                4px solid #23439b;
+
+            border-radius: 8px;
+
+            color: #374151;
+            font-size: 13px;
+        }
+
+        /* QUESTIONS */
+
+        .question-item {
+            display: none;
+        }
+
+        .question-item.active {
+            display: block;
+        }
+
+        /* ERROR */
+
+        .error-message {
+            padding: 20px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 12px;
+            color: #991b1b;
+            margin-bottom: 20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .candidate-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 95%;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .question-text {
+                font-size: 17px;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            🤖 AI Interview
+        </h1>
+
+        <p>
+            Answer each question carefully.
+            Your responses will be evaluated by AI.
+        </p>
+
+    </div>
+
+
+    <!-- CANDIDATE INFORMATION -->
+
+    <div class="candidate-card">
+
+        <div class="candidate-grid">
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Candidate
+                </div>
+
+                <div class="info-value">
+                    {{ candidate_name }}
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Target Role
+                </div>
+
+                <div class="info-value">
+                    {{ job_role }}
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Interview Type
+                </div>
+
+                <div class="info-value">
+                    {{ category|title }}
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- INTERVIEW -->
+
+    <div class="interview-card">
+
+
+        {% if generation_error %}
+
+            <div class="error-message">
+
+                <strong>
+                    Unable to generate interview questions.
+                </strong>
+
+                <br><br>
+
+                Please make sure Ollama is running
+                and try generating the interview again.
+
+            </div>
+
+        {% else %}
+
+
+        <!-- PROGRESS HEADER -->
+
+        <div class="progress-header">
+
+            <span
+                class="question-counter"
+                id="questionCounter"
+            >
+                Question 1
+            </span>
+
+            <span
+                class="progress-text"
+                id="progressText"
+            >
+                1 of {{ questions|length }}
+            </span>
+
+        </div>
+
+
+        <!-- PROGRESS BAR -->
+
+        <div class="progress-bar">
+
+            <div
+                class="progress-fill"
+                id="progressFill"
+            ></div>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <form
+            id="interviewForm"
+            method="POST"
+            action="{% url 'submit_interview' %}"
+        >
+
+            {% csrf_token %}
+
+
+            <!-- QUESTIONS -->
+
+            <div id="questionsContainer">
+
+
+                {% for item in questions %}
+
+                <div
+                    class="question-item"
+                    data-index="{{ forloop.counter0 }}"
+                >
+
+
+                    <!-- Hidden question field -->
+
+                    <input
+                        type="hidden"
+                        name="question_{{ forloop.counter0 }}"
+                        value="{{ item.question }}"
+                    >
+
+
+                    <!-- QUESTION -->
+
+                    <div class="question-section">
+
+
+                        <div class="question-top">
+
+                            <span class="question-label">
+                                Interview Question
+                            </span>
+
+                            <span class="difficulty">
+
+                                {{ item.difficulty }}
+
+                            </span>
+
+                        </div>
+
+
+                        <p class="question-text">
+
+                            {{ item.question }}
+
+                        </p>
+
+
+                    </div>
+
+
+                    <!-- ANSWER -->
+
+                    <div class="answer-section">
+
+                        <label
+                            class="answer-label"
+                            for="answer-{{ forloop.counter0 }}"
+                        >
+
+                            ✍️ Your Answer
+
+                        </label>
+
+
+                        <textarea
+                            id="answer-{{ forloop.counter0 }}"
+                            name="answer_{{ forloop.counter0 }}"
+                            class="answer-box"
+                            placeholder="Type your answer here..."
+                        ></textarea>
+
+                    </div>
+
+
+                </div>
+
+                {% endfor %}
+
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="button-container">
+
+
+                <button
+                    type="button"
+                    id="previousButton"
+                    class="button previous-button"
+                    onclick="previousQuestion()"
+                >
+
+                    ← Previous
+
+                </button>
+
+
+                <button
+                    type="button"
+                    id="nextButton"
+                    class="button next-button"
+                    onclick="nextQuestion()"
+                >
+
+                    Next →
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    id="submitButton"
+                    class="button submit-button"
+                    style="display: none;"
+                >
+
+                    ✓ Submit Interview
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+        <!-- NOTICE -->
+
+        <div class="notice">
+
+            💡 Take your time and answer each question
+            clearly. You can move back and edit your answers
+            before submitting the interview.
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+    // =================================================
+    // INTERVIEW STATE
+    // =================================================
+
+    let currentQuestion = 0;
+
+
+    const questions =
+        document.querySelectorAll(
+            ".question-item"
+        );
+
+
+    const totalQuestions =
+        questions.length;
+
+
+    const previousButton =
+        document.getElementById(
+            "previousButton"
+        );
+
+
+    const nextButton =
+        document.getElementById(
+            "nextButton"
+        );
+
+
+    const submitButton =
+        document.getElementById(
+            "submitButton"
+        );
+
+
+    const questionCounter =
+        document.getElementById(
+            "questionCounter"
+        );
+
+
+    const progressText =
+        document.getElementById(
+            "progressText"
+        );
+
+
+    const progressFill =
+        document.getElementById(
+            "progressFill"
+        );
+
+
+    // =================================================
+    // SHOW QUESTION
+    // =================================================
+
+    function showQuestion(index) {
+
+        questions.forEach(
+            function(question) {
+
+                question.classList.remove(
+                    "active"
+                );
+
+            }
+        );
+
+
+        if (questions[index]) {
+
+            questions[index].classList.add(
+                "active"
+            );
+
+        }
+
+
+        currentQuestion = index;
+
+
+        updateInterface();
+
+    }
+
+
+    // =================================================
+    // UPDATE INTERFACE
+    // =================================================
+
+    function updateInterface() {
+
+        if (totalQuestions === 0) {
+
+            questionCounter.textContent =
+                "No questions available";
+
+            progressText.textContent =
+                "0 of 0";
+
+            progressFill.style.width =
+                "0%";
+
+            previousButton.style.display =
+                "none";
+
+            nextButton.style.display =
+                "none";
+
+            submitButton.style.display =
+                "none";
+
+            return;
+
+        }
+
+
+        // Counter
+
+        questionCounter.textContent =
+            "Question " +
+            (currentQuestion + 1);
+
+
+        // Progress text
+
+        progressText.textContent =
+            (currentQuestion + 1) +
+            " of " +
+            totalQuestions;
+
+
+        // Progress bar
+
+        const progress =
+            (
+                (currentQuestion + 1) /
+                totalQuestions
+            ) * 100;
+
+
+        progressFill.style.width =
+            progress + "%";
+
+
+        // Previous button
+
+        if (currentQuestion === 0) {
+
+            previousButton.style.display =
+                "none";
+
+        } else {
+
+            previousButton.style.display =
+                "block";
+
+        }
+
+
+        // Next / Submit
+
+        if (
+            currentQuestion ===
+            totalQuestions - 1
+        ) {
+
+            nextButton.style.display =
+                "none";
+
+            submitButton.style.display =
+                "block";
+
+        } else {
+
+            nextButton.style.display =
+                "block";
+
+            submitButton.style.display =
+                "none";
+
+        }
+
+    }
+
+
+    // =================================================
+    // SAVE ANSWER
+    // =================================================
+
+    function saveCurrentAnswer() {
+
+        const currentTextarea =
+            document.getElementById(
+                "answer-" +
+                currentQuestion
+            );
+
+
+        if (currentTextarea) {
+
+            localStorage.setItem(
+
+                "interview_answer_" +
+                currentQuestion,
+
+                currentTextarea.value
+
+            );
+
+        }
+
+    }
+
+
+    // =================================================
+    // LOAD ANSWERS
+    // =================================================
+
+    function loadAnswers() {
+
+        questions.forEach(
+            function(question, index) {
+
+                const textarea =
+                    document.getElementById(
+                        "answer-" +
+                        index
+                    );
+
+
+                const savedAnswer =
+                    localStorage.getItem(
+                        "interview_answer_" +
+                        index
+                    );
+
+
+                if (
+                    textarea &&
+                    savedAnswer !== null
+                ) {
+
+                    textarea.value =
+                        savedAnswer;
+
+                }
+
+            }
+        );
+
+    }
+
+
+    // =================================================
+    // NEXT QUESTION
+    // =================================================
+
+    function nextQuestion() {
+
+        saveCurrentAnswer();
+
+
+        if (
+            currentQuestion <
+            totalQuestions - 1
+        ) {
+
+            showQuestion(
+                currentQuestion + 1
+            );
+
+        }
+
+    }
+
+
+    // =================================================
+    // PREVIOUS QUESTION
+    // =================================================
+
+    function previousQuestion() {
+
+        saveCurrentAnswer();
+
+
+        if (
+            currentQuestion > 0
+        ) {
+
+            showQuestion(
+                currentQuestion - 1
+            );
+
+        }
+
+    }
+
+
+    // =================================================
+    // CLEAR SAVED ANSWERS AFTER SUBMISSION
+    // =================================================
+
+    document
+        .getElementById("interviewForm")
+        ?.addEventListener(
+            "submit",
+            function() {
+
+                for (
+                    let i = 0;
+                    i < totalQuestions;
+                    i++
+                ) {
+
+                    localStorage.removeItem(
+                        "interview_answer_" + i
+                    );
+
+                }
+
+            }
+        );
+
+
+    // =================================================
+    // START INTERVIEW
+    // =================================================
+
+    loadAnswers();
+
+
+    if (totalQuestions > 0) {
+
+        showQuestion(0);
+
+    } else {
+
+        updateInterface();
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

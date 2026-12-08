@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Resume Analysis</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .navbar {
+            background: #2563eb;
+            color: white;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin-top: 0;
+        }
+
+        .description {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           UPLOAD
+        ========================= */
+
+        .upload-box {
+            border: 2px dashed #2563eb;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        input[type="file"] {
+            margin: 18px;
+        }
+
+        button,
+        .button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover,
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        /* =========================
+           SUCCESS
+        ========================= */
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           ATS SCORE
+        ========================= */
+
+        .score-card {
+            text-align: center;
+        }
+
+        .score {
+            font-size: 60px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .score-label {
+            color: #6b7280;
+        }
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .skill {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 9px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-box {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            margin-bottom: 12px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* =========================
+           SECTIONS
+        ========================= */
+
+        .section-row {
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .found {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .missing {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        /* =========================
+           PROJECT / EXPERIENCE
+        ========================= */
+
+        .item {
+            border: 1px solid #e5e7eb;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .item-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .item-tech {
+            color: #2563eb;
+            margin: 8px 0;
+        }
+
+        .actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .delete-button {
+            background: #dc2626;
+        }
+
+        .delete-button:hover {
+            background: #b91c1c;
+        }
+
+        .edit-button {
+            background: #059669;
+        }
+
+        .edit-button:hover {
+            background: #047857;
+        }
+
+        /* =========================
+           SUGGESTIONS
+        ========================= */
+
+        .suggestion {
+            background: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 13px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           FINAL ACTIONS
+        ========================= */
+
+        .final-actions {
+            text-align: center;
+            padding: 35px;
+        }
+
+        .recalculate {
+            background: #7c3aed;
+            margin-right: 10px;
+        }
+
+        .recalculate:hover {
+            background: #6d28d9;
+        }
+
+        .download {
+            background: #059669;
+        }
+
+        .download:hover {
+            background: #047857;
+        }
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .recalculate {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<div class="navbar">
+
+    <h2>
+        🤖 AI Interview Platform
+    </h2>
+
+    <a
+        class="back"
+        href="{% url 'dashboard' %}"
+    >
+        ← Dashboard
+    </a>
+
+</div>
+
+
+<div class="container">
+
+
+<!-- =====================================================
+     SUCCESS MESSAGE
+===================================================== -->
+
+{% if success %}
+
+<div class="success">
+
+    ✅ {{ success }}
+
+    {% if filename %}
+        <strong>{{ filename }}</strong>
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+
+<!-- =====================================================
+     UPLOAD RESUME
+===================================================== -->
+
+<div class="card">
+
+    <h1>
+        📄 Resume Analysis
+    </h1>
+
+    <p class="description">
+
+        Upload your resume to receive
+        ATS analysis, technical skill detection,
+        resume section analysis and improvement suggestions.
+
+    </p>
+
+    <div class="upload-box">
+
+        <h3>
+            Upload Your Resume
+        </h3>
+
+        <p>
+            Supported format: PDF
+        </p>
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+            <input
+                type="file"
+                name="resume"
+                accept=".pdf"
+                required
+            >
+
+            <br>
+
+            <button type="submit">
+
+                📤 Upload & Analyze
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     SHOW RESULTS ONLY AFTER RESUME IS ANALYZED
+===================================================== -->
+
+{% if ats_score is not None %}
+
+
+<!-- =====================================================
+     ATS SCORE
+===================================================== -->
+
+<div class="card score-card">
+
+    <h2>
+        📊 ATS Score
+    </h2>
+
+    <div class="score">
+
+        {{ ats_score }}/100
+
+    </div>
+
+    <p class="score-label">
+
+        Current resume ATS compatibility score
+
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     TECHNICAL SKILLS
+===================================================== -->
+
+<div class="card">
+
+    <h2>
+        💻 Technical Skills
+    </h2>
+
+    <p class="description">
+
+        Skills detected from your uploaded resume.
+        You can add additional technical skills below.
+
+    </p>
+
+
+    <!-- DETECTED / ADDED SKILLS -->
+
+    <div class="skills">
+
+        {% for skill in skills %}
+
+            <span class="skill">
+
+                {{ skill }}
+
+            </span>
+
+        {% empty %}
+
+            <p>
+                ❌ No technical skills detected.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ADD SKILL -->
+
+    <div class="form-box">
+
+        <h3>
+            ➕ Add Technical Skill
+        </h3>
+
+        <form
+            method="POST"
+            action="{% url 'add_skill' %}"
+        >
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="skill"
+                placeholder="Example: React, Docker, AWS"
+                required
+            >
+
+            <button type="submit">
+
+                Add Skill
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     RESUME SECTIONS
+===================================================== -->
+
+<div class="card">
+
+    <h2>
+        📑 Resume Sections
+    </h2>
+
+    {% for section, found in sections.items %}
+
+        <div class="section-row">
+
+            {% if found %}
+
+                <span class="found">
+                    ✅
+                </span>
+
+                {{ section }}
+
+            {% else %}
+
+                <span class="missing">
+                    ❌
+                </span>
+
+                {{ section }}
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- =====================================================
+     PROJECTS
+===================================================== -->
+
+<div class="card">
+
+    <h2>
+        🚀 Projects
+    </h2>
+
+
+    {% if detected_projects.found %}
+
+        <p class="found">
+
+            ✅ Projects detected:
+            {{ detected_projects.count }}
+
+        </p>
+
+    {% else %}
+
+        <p class="missing">
+
+            ❌ Projects section missing
+
+        </p>
+
+    {% endif %}
+
+
+    <!-- USER ADDED PROJECTS -->
+
+    {% for project in projects %}
+
+        <div class="item">
+
+            <div class="item-title">
+
+                {{ project.title }}
+
+            </div>
+
+            <div class="item-tech">
+
+                Technologies:
+                {{ project.technologies }}
+
+            </div>
+
+            <p>
+
+                {{ project.description }}
+
+            </p>
+
+            <div class="actions">
+
+                <a
+                    class="button edit-button"
+                    href="{% url 'edit_project' project.id %}"
+                >
+                    ✏️ Edit
+                </a>
+
+                <a
+                    class="button delete-button"
+                    href="{% url 'delete_project' project.id %}"
+                >
+                    🗑 Delete
+                </a>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p class="description">
+
+            No project added yet.
+
+        </p>
+
+    {% endfor %}
+
+
+    <!-- ADD PROJECT -->
+
+    <div class="form-box">
+
+        <h3>
+            ➕ Add Project
+        </h3>
+
+        <form
+            method="POST"
+            action="{% url 'add_project' %}"
+        >
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Project Title"
+                required
+            >
+
+            <input
+                type="text"
+                name="technologies"
+                placeholder="Technologies used"
+                required
+            >
+
+            <textarea
+                name="description"
+                placeholder="Describe your project and achievements"
+                required
+            ></textarea>
+
+            <button type="submit">
+
+                Add Project
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     WORK EXPERIENCE
+===================================================== -->
+
+<div class="card">
+
+    <h2>
+        💼 Work Experience
+    </h2>
+
+
+    {% if detected_experience.found %}
+
+        <p class="found">
+
+            ✅ Work experience detected:
+            {{ detected_experience.count }}
+
+        </p>
+
+    {% else %}
+
+        <p class="missing">
+
+            ❌ Work Experience section missing
+
+        </p>
+
+    {% endif %}
+
+
+    <!-- SAVED EXPERIENCE -->
+
+    {% for experience in experiences %}
+
+        <div class="item">
+
+            <div class="item-title">
+
+                {{ experience.job_title }}
+
+            </div>
+
+            <div class="item-tech">
+
+                {{ experience.company }}
+                |
+                {{ experience.duration }}
+
+            </div>
+
+            <p>
+
+                {{ experience.description }}
+
+            </p>
+
+            <div class="actions">
+
+                <a
+                    class="button edit-button"
+                    href="{% url 'edit_experience' experience.id %}"
+                >
+                    ✏️ Edit
+                </a>
+
+                <a
+                    class="button delete-button"
+                    href="{% url 'delete_experience' experience.id %}"
+                >
+                    🗑 Delete
+                </a>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p class="description">
+
+            No work experience added yet.
+
+        </p>
+
+    {% endfor %}
+
+
+    <!-- ADD EXPERIENCE -->
+
+    <div class="form-box">
+
+        <h3>
+            ➕ Add Work Experience
+        </h3>
+
+        <form
+            method="POST"
+            action="{% url 'add_experience' %}"
+        >
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="company"
+                placeholder="Company Name"
+                required
+            >
+
+            <input
+                type="text"
+                name="job_title"
+                placeholder="Job Title"
+                required
+            >
+
+            <input
+                type="text"
+                name="duration"
+                placeholder="Example: Jan 2025 - Jun 2025"
+                required
+            >
+
+            <textarea
+                name="description"
+                placeholder="Describe responsibilities and achievements"
+                required
+            ></textarea>
+
+            <button type="submit">
+
+                Add Experience
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MISSING SECTIONS
+===================================================== -->
+
+{% if missing_sections %}
+
+<div class="card">
+
+    <h2>
+        ⚠️ Missing Resume Sections
+    </h2>
+
+    {% for section in missing_sections %}
+
+        <div class="section-row">
+
+            <span class="missing">
+                ❌
+            </span>
+
+            {{ section }}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+
+<!-- =====================================================
+     AI IMPROVEMENT SUGGESTIONS
+===================================================== -->
+
+<div class="card">
+
+    <h2>
+        🤖 AI Suggestions — Improve Your Resume
+    </h2>
+
+    <p class="description">
+
+        Based on the resume analysis, here are the areas
+        you can improve to increase your ATS compatibility.
+
+    </p>
+
+
+    {% if suggestions %}
+
+        {% for suggestion in suggestions %}
+
+            <div class="suggestion">
+
+                💡 {{ suggestion }}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="suggestion">
+
+            🎉 Your resume looks good!
+            No major improvement suggestions were generated.
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =====================================================
+     FINAL ACTIONS
+===================================================== -->
+
+<div class="card final-actions">
+
+    <h2>
+        🎯 Final Resume
+    </h2>
+
+    <p class="description">
+
+        Add skills, projects or experience,
+        then recalculate your ATS score before
+        downloading your final resume.
+
+    </p>
+
+
+    <!-- RECALCULATE ATS -->
+
+    <form
+        method="POST"
+        action="{% url 'recalculate_ats' %}"
+        style="display:inline;"
+    >
+
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            class="recalculate"
+        >
+
+            🔄 Recalculate ATS Score
+
+        </button>
+
+    </form>
+
+
+    <!-- DOWNLOAD PDF -->
+
+    <a
+        href="{% url 'download_resume' %}"
+        class="button download"
+    >
+
+        📥 Download Final Resume PDF
+
+    </a>
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+</body>
+
+</html>

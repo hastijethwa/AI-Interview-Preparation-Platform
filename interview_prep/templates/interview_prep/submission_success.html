@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Interview Performance</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #23439b;
+            color: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(35, 67, 155, 0.20);
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 15px;
+            opacity: 0.95;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        /* CANDIDATE */
+
+        .candidate-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .info-box {
+            background: #f7f9fc;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: #6b7280;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .info-value {
+            font-size: 17px;
+            font-weight: bold;
+            color: #111827;
+        }
+
+        /* SCORE */
+
+        .score-card {
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: #eef4ff;
+            border: 12px solid #23439b;
+            margin: 10px auto 20px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .score-number {
+            font-size: 38px;
+            font-weight: bold;
+            color: #23439b;
+        }
+
+        .score-label {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .score-title {
+            font-size: 24px;
+            color: #111827;
+            margin-bottom: 5px;
+        }
+
+        .score-description {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .stat-box {
+            background: #f7f9fc;
+            border-radius: 14px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #23439b;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        /* SECTION TITLE */
+
+        .section-title {
+            font-size: 22px;
+            color: #111827;
+            margin-bottom: 18px;
+        }
+
+        /* FEEDBACK */
+
+        .feedback {
+            background: #f7f9fc;
+            border-left: 5px solid #23439b;
+            border-radius: 10px;
+            padding: 18px;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        /* HIGHLIGHTS */
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .highlight {
+            padding: 20px;
+            border-radius: 14px;
+        }
+
+        .strongest {
+            background: #ecfdf5;
+            border-left: 5px solid #15803d;
+        }
+
+        .weakest {
+            background: #fff7ed;
+            border-left: 5px solid #ea580c;
+        }
+
+        .highlight-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .highlight-question {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #374151;
+            margin-bottom: 10px;
+        }
+
+        .highlight-score {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .strongest .highlight-score {
+            color: #15803d;
+        }
+
+        .weakest .highlight-score {
+            color: #ea580c;
+        }
+
+        /* QUESTION EVALUATION */
+
+        .evaluation-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .evaluation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: #23439b;
+        }
+
+        .question-score {
+            background: #eef4ff;
+            color: #23439b;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .evaluation-question {
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            color: #111827;
+        }
+
+        .candidate-answer {
+            background: #f9fafb;
+            padding: 14px;
+            border-radius: 9px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+            color: #4b5563;
+        }
+
+        .ai-feedback {
+            background: #eef4ff;
+            padding: 14px;
+            border-radius: 9px;
+            line-height: 1.5;
+            color: #374151;
+        }
+
+        .answer-label {
+            font-weight: bold;
+            color: #111827;
+        }
+
+        /* LISTS */
+
+        .list-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .list-box {
+            padding: 20px;
+            border-radius: 14px;
+        }
+
+        .strength-box {
+            background: #ecfdf5;
+        }
+
+        .improvement-box {
+            background: #fff7ed;
+        }
+
+        .list-box h3 {
+            margin-bottom: 14px;
+        }
+
+        .list-box ul {
+            padding-left: 20px;
+        }
+
+        .list-box li {
+            margin-bottom: 9px;
+            line-height: 1.5;
+        }
+
+        /* NEXT STEP */
+
+        .next-step {
+            background: #eef4ff;
+            border-left: 5px solid #23439b;
+            border-radius: 10px;
+            padding: 18px;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        /* BUTTON */
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            text-decoration: none;
+            background: #23439b;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            background: #1c357c;
+        }
+
+        /* EMPTY */
+
+        .empty-message {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .container {
+                width: 95%;
+            }
+
+            .candidate-grid,
+            .stats-grid,
+            .highlight-grid,
+            .list-container {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .evaluation-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            🤖 AI Interview Performance
+        </h1>
+
+        <p>
+            Your personalized interview evaluation
+            and performance report
+        </p>
+
+    </div>
+
+
+    <!-- INTERVIEW DETAILS -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            👤 Interview Details
+        </h2>
+
+        <div class="candidate-grid">
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Candidate
+                </div>
+
+                <div class="info-value">
+                    {{ candidate_name }}
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Target Role
+                </div>
+
+                <div class="info-value">
+                    {{ job_role }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- OVERALL SCORE -->
+
+    <div class="card score-card">
+
+        <div class="score-circle">
+
+            <div class="score-number">
+                {{ overall_score|floatformat:0 }}%
+            </div>
+
+            <div class="score-label">
+                Overall Score
+            </div>
+
+        </div>
+
+        <h2 class="score-title">
+            Interview Performance
+        </h2>
+
+        <p class="score-description">
+            Your overall AI-generated interview performance score
+        </p>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            📊 Performance Statistics
+        </h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-box">
+
+                <div class="stat-number">
+                    {{ overall_score|floatformat:1 }}%
+                </div>
+
+                <div class="stat-label">
+                    Overall Score
+                </div>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <div class="stat-number">
+
+                    {% if evaluations %}
+                        {{ overall_score|floatformat:1 }}
+                    {% else %}
+                        0
+                    {% endif %}
+
+                    /10
+
+                </div>
+
+                <div class="stat-label">
+                    Average Question Score
+                </div>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <div class="stat-number">
+                    {{ interview_data|length }}
+                </div>
+
+                <div class="stat-label">
+                    Questions Answered
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- OVERALL FEEDBACK -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            📋 Overall Feedback
+        </h2>
+
+        <div class="feedback">
+
+            {{ overall_feedback }}
+
+        </div>
+
+    </div>
+
+
+    <!-- PERFORMANCE HIGHLIGHTS -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            📈 Performance Highlights
+        </h2>
+
+        <div class="highlight-grid">
+
+
+            <!-- STRONGEST ANSWER -->
+
+            <div class="highlight strongest">
+
+                <div class="highlight-title">
+                    🏆 Strongest Answer
+                </div>
+
+                {% if evaluations %}
+
+                    {% for evaluation_item in evaluations %}
+
+                        {% if forloop.first %}
+
+                            <div class="highlight-question">
+
+                                Question
+                                {{ evaluation_item.question_number }}
+
+                            </div>
+
+                            <div class="highlight-score">
+
+                                Score:
+                                {{ evaluation_item.score|floatformat:1 }}/10
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="highlight-question">
+                        Evaluation information unavailable.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- WEAKEST ANSWER -->
+
+            <div class="highlight weakest">
+
+                <div class="highlight-title">
+                    ⚠️ Areas to Focus On
+                </div>
+
+                {% if improvements %}
+
+                    <div class="highlight-question">
+
+                        Focus on the areas identified by
+                        the AI evaluator.
+
+                    </div>
+
+                    <div class="highlight-score">
+
+                        {{ improvements|length }}
+                        improvement areas
+
+                    </div>
+
+                {% else %}
+
+                    <div class="highlight-question">
+
+                        Keep practicing to improve
+                        your interview performance.
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- QUESTION-WISE EVALUATION -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            📊 Question-wise Evaluation
+        </h2>
+
+
+        {% for evaluation_item in evaluations %}
+
+            <div class="evaluation-item">
+
+
+                <div class="evaluation-header">
+
+                    <div class="question-number">
+
+                        Question
+                        {{ evaluation_item.question_number }}
+
+                    </div>
+
+
+                    <div class="question-score">
+
+                        {{ evaluation_item.score|floatformat:1 }}/10
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUESTION -->
+
+                {% for interview_item in interview_data %}
+
+                    {% if forloop.counter == evaluation_item.question_number %}
+
+                        <div class="evaluation-question">
+
+                            {{ interview_item.question }}
+
+                        </div>
+
+
+                        <!-- CANDIDATE ANSWER -->
+
+                        <div class="candidate-answer">
+
+                            <span class="answer-label">
+                                Candidate Answer:
+                            </span>
+
+                            <br><br>
+
+                            {% if interview_item.answer %}
+
+                                {{ interview_item.answer }}
+
+                            {% else %}
+
+                                <span class="empty-message">
+                                    No answer provided.
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+
+                <!-- AI FEEDBACK -->
+
+                <div class="ai-feedback">
+
+                    <span class="answer-label">
+                        🤖 AI Feedback:
+                    </span>
+
+                    <br><br>
+
+                    {{ evaluation_item.feedback }}
+
+                </div>
+
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty-message">
+                No question-wise evaluation available.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- STRENGTHS AND IMPROVEMENTS -->
+
+    <div class="card">
+
+        <div class="list-container">
+
+
+            <!-- STRENGTHS -->
+
+            <div class="list-box strength-box">
+
+                <h3>
+                    💪 Your Strengths
+                </h3>
+
+                {% if strengths %}
+
+                    <ul>
+
+                        {% for strength in strengths %}
+
+                            <li>
+                                {{ strength }}
+                            </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                {% else %}
+
+                    <p class="empty-message">
+                        No specific strengths were identified.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- IMPROVEMENTS -->
+
+            <div class="list-box improvement-box">
+
+                <h3>
+                    📈 Areas for Improvement
+                </h3>
+
+                {% if improvements %}
+
+                    <ul>
+
+                        {% for improvement in improvements %}
+
+                            <li>
+                                {{ improvement }}
+                            </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                {% else %}
+
+                    <p class="empty-message">
+                        No specific improvement areas were identified.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- NEXT STEP -->
+
+    <div class="card">
+
+        <div class="next-step">
+
+            🤖 <strong>Personalized Preparation:</strong>
+
+            Based on your interview performance,
+            review the question-wise feedback and
+            focus your preparation on the areas where
+            you received lower scores.
+
+        </div>
+
+
+        <div class="button-container">
+
+            <a
+                href="{% url 'interview_home' %}"
+                class="button"
+            >
+
+                ← Start New Interview
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Interview Performance</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+
+            margin: 0;
+
+            padding: 0;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+        }
+
+
+        body {
+
+            background: #f4f7fb;
+
+            color: #1f2937;
+
+        }
+
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1150px;
+
+            margin: 40px auto;
+
+        }
+
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        .header {
+
+            background: #23439b;
+
+            color: white;
+
+            padding: 32px;
+
+            border-radius: 18px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .header h1 {
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .header p {
+
+            opacity: 0.9;
+
+            font-size: 16px;
+
+        }
+
+
+        /* ==============================
+           STATISTICS
+        ============================== */
+
+        .stats-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .stat-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0, 0, 0, 0.06);
+
+        }
+
+
+        .stat-label {
+
+            font-size: 12px;
+
+            color: #6b7280;
+
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .stat-value {
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            color: #23439b;
+
+        }
+
+
+        /* ==============================
+           SECTION
+        ============================== */
+
+        .section {
+
+            background: white;
+
+            padding: 28px;
+
+            border-radius: 18px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0, 0, 0, 0.06);
+
+        }
+
+
+        .section h2 {
+
+            color: #23439b;
+
+            margin-bottom: 20px;
+
+            font-size: 23px;
+
+        }
+
+
+        /* ==============================
+           HIGHLIGHTS
+        ============================== */
+
+        .highlight-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        .highlight {
+
+            border-radius: 14px;
+
+            padding: 22px;
+
+            background: #f8fafc;
+
+            border: 1px solid #e5e7eb;
+
+        }
+
+
+        .highlight-title {
+
+            font-size: 12px;
+
+            color: #6b7280;
+
+            text-transform: uppercase;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .highlight-score {
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: #23439b;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .highlight-role {
+
+            font-weight: bold;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .highlight-date {
+
+            color: #6b7280;
+
+            font-size: 14px;
+
+        }
+
+
+        /* ==============================
+           PERFORMANCE TREND
+        ============================== */
+
+        .trend-item {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .trend-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .trend-date {
+
+            color: #6b7280;
+
+            font-size: 14px;
+
+        }
+
+
+        .trend-score {
+
+            font-weight: bold;
+
+            color: #23439b;
+
+        }
+
+
+        .progress {
+
+            width: 100%;
+
+            height: 12px;
+
+            background: #e5e7eb;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+        }
+
+
+        .progress-bar {
+
+            height: 100%;
+
+            background: #23439b;
+
+            border-radius: 10px;
+
+        }
+
+
+        /* ==============================
+           EMPTY STATE
+        ============================== */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 40px;
+
+        }
+
+
+        .empty h2 {
+
+            color: #23439b;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        /* ==============================
+           BUTTONS
+        ============================== */
+
+        .buttons {
+
+            margin-top: 25px;
+
+            display: flex;
+
+            gap: 12px;
+
+        }
+
+
+        .button {
+
+            text-decoration: none;
+
+            display: inline-block;
+
+            padding: 12px 18px;
+
+            border-radius: 10px;
+
+            background: #23439b;
+
+            color: white;
+
+            font-weight: bold;
+
+        }
+
+
+        .button:hover {
+
+            background: #1c357c;
+
+        }
+
+
+        .secondary-button {
+
+            background: #15803d;
+
+        }
+
+
+        .secondary-button:hover {
+
+            background: #166534;
+
+        }
+
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+
+        @media (max-width: 900px) {
+
+            .stats-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .stats-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .highlight-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .container {
+
+                width: 95%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <div class="header">
+
+        <h1>
+            🤖 AI Interview Performance
+        </h1>
+
+        <p>
+            Your personalized interview evaluation
+            and performance report.
+        </p>
+
+    </div>
+
+
+    {% if total_interviews > 0 %}
+
+
+        <!-- =====================================
+             STATISTICS
+        ====================================== -->
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Total Interviews
+                </div>
+
+                <div class="stat-value">
+                    {{ total_interviews }}
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Average Score
+                </div>
+
+                <div class="stat-value">
+
+                    {% if average_score %}
+                        {{ average_score|floatformat:1 }}%
+                    {% else %}
+                        0%
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Highest Score
+                </div>
+
+                <div class="stat-value">
+
+                    {% if highest_score %}
+                        {{ highest_score|floatformat:1 }}%
+                    {% else %}
+                        0%
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Latest Score
+                </div>
+
+                <div class="stat-value">
+
+                    {% if latest_score %}
+                        {{ latest_score|floatformat:1 }}%
+                    {% else %}
+                        0%
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =====================================
+             PERFORMANCE HIGHLIGHTS
+        ====================================== -->
+
+        <div class="section">
+
+            <h2>
+                📈 Performance Highlights
+            </h2>
+
+
+            <div class="highlight-grid">
+
+
+                <!-- STRONGEST -->
+
+                <div class="highlight">
+
+                    <div class="highlight-title">
+                        🏆 Strongest Interview
+                    </div>
+
+
+                    {% if strongest_interview %}
+
+                        <div class="highlight-score">
+
+                            {{ strongest_interview.overall_score|floatformat:1 }}%
+
+                        </div>
+
+
+                        <div class="highlight-role">
+
+                            {{ strongest_interview.job_role }}
+
+                        </div>
+
+
+                        <div class="highlight-date">
+
+                            {{ strongest_interview.created_at|date:"d M Y, h:i A" }}
+
+                        </div>
+
+                    {% else %}
+
+                        No data available.
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- WEAKEST -->
+
+                <div class="highlight">
+
+                    <div class="highlight-title">
+                        ⚠️ Interview Needing Improvement
+                    </div>
+
+
+                    {% if weakest_interview %}
+
+                        <div class="highlight-score">
+
+                            {{ weakest_interview.overall_score|floatformat:1 }}%
+
+                        </div>
+
+
+                        <div class="highlight-role">
+
+                            {{ weakest_interview.job_role }}
+
+                        </div>
+
+
+                        <div class="highlight-date">
+
+                            {{ weakest_interview.created_at|date:"d M Y, h:i A" }}
+
+                        </div>
+
+                    {% else %}
+
+                        No data available.
+
+                    {% endif %}
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             PERFORMANCE TREND
+        ====================================== -->
+
+        <div class="section">
+
+            <h2>
+                📊 Performance Trend
+            </h2>
+
+
+            {% for interview in interviews %}
+
+
+                <div class="trend-item">
+
+
+                    <div class="trend-header">
+
+
+                        <span class="trend-date">
+
+                            Interview {{ forloop.counter }}
+
+                            —
+                            
+                            {{ interview.created_at|date:"d M Y" }}
+
+                        </span>
+
+
+                        <span class="trend-score">
+
+                            {{ interview.overall_score|floatformat:1 }}%
+
+                        </span>
+
+
+                    </div>
+
+
+                    <div class="progress">
+
+
+                        <div
+                            class="progress-bar"
+                            style="width: {{ interview.overall_score }}%;"
+                        >
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        <!-- =====================================
+             SUMMARY
+        ====================================== -->
+
+        <div class="section">
+
+            <h2>
+                📝 Performance Summary
+            </h2>
+
+
+            <p>
+
+                You have completed
+
+                <strong>
+                    {{ total_interviews }}
+                </strong>
+
+                AI-powered interview{{ total_interviews|pluralize }}.
+
+                Your current average performance score is
+
+                <strong>
+
+                    {% if average_score %}
+                        {{ average_score|floatformat:1 }}%
+                    {% else %}
+                        0%
+                    {% endif %}
+
+                </strong>.
+
+                Your highest recorded score is
+
+                <strong>
+
+                    {% if highest_score %}
+                        {{ highest_score|floatformat:1 }}%
+                    {% else %}
+                        0%
+                    {% endif %}
+
+                </strong>.
+
+            </p>
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- =====================================
+             NO DATA
+        ====================================== -->
+
+        <div class="section empty">
+
+            <h2>
+                📭 No Interview Data Yet
+            </h2>
+
+            <p>
+                Complete an AI-powered interview
+                to see your performance statistics.
+            </p>
+
+        </div>
+
+
+    {% endif %}
+
+
+    <!-- =====================================
+         BUTTONS
+    ====================================== -->
+
+    <div class="buttons">
+
+
+        <a
+            href="{% url 'interview_history' %}"
+            class="button"
+        >
+
+            ← Interview History
+
+        </a>
+
+
+        <a
+            href="{% url 'interview_home' %}"
+            class="button secondary-button"
+        >
+
+            🚀 Start New Interview
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

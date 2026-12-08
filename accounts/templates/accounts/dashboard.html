@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #2563eb;
+            color: white;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            background: #dc2626;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .logout:hover {
+            background: #b91c1c;
+        }
+
+        /* MAIN */
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* WELCOME */
+        .welcome {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            margin: 0 0 10px;
+            font-size: 30px;
+        }
+
+        .welcome p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 16px;
+        }
+
+        /* STATISTICS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .stat-icon {
+            font-size: 28px;
+        }
+
+        .stat-card h3 {
+            margin: 12px 0 5px;
+            font-size: 27px;
+        }
+
+        .stat-card p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            margin: 25px 0 15px;
+            font-size: 23px;
+        }
+
+        /* ACTION CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            font-size: 42px;
+        }
+
+        .card h2 {
+            margin: 15px 0 10px;
+        }
+
+        .card p {
+            color: #6b7280;
+            min-height: 45px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .card a:hover {
+            background: #1d4ed8;
+        }
+
+        /* LOWER SECTIONS */
+        .bottom-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .info-card h2 {
+            margin-top: 0;
+        }
+
+        .tip {
+            background: #eff6ff;
+            padding: 18px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .activity {
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 8px;
+            color: #6b7280;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .bottom-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 15px;
+            }
+
+            .navbar h2 {
+                font-size: 20px;
+            }
+
+            .container {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <h2>🤖 AI Interview Platform</h2>
+
+    <a class="logout" href="{% url 'logout' %}">
+        Logout
+    </a>
+
+</div>
+
+
+<div class="container">
+
+    <!-- WELCOME -->
+    <div class="welcome">
+
+        <h1>👋 Welcome, {{ request.user.username }}!</h1>
+
+        <p>
+            Improve your resume, practice interviews,
+            and become career-ready with AI.
+        </p>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">📄</div>
+            <h3>0</h3>
+            <p>Resumes Analyzed</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🤖</div>
+            <h3>0</h3>
+            <p>Interviews Completed</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <h3>—</h3>
+            <p>Average Score</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <h3>0%</h3>
+            <p>Preparation Progress</p>
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+    <h2 class="section-title">🚀 Quick Actions</h2>
+
+    <div class="cards">
+
+        <!-- ==================================================
+             RESUME ANALYSIS
+             ================================================== -->
+
+        <div class="card">
+
+            <div class="card-icon">📄</div>
+
+            <h2>Resume Analysis</h2>
+
+            <p>
+                Upload your resume and get
+                AI-powered ATS analysis,
+                skills and suggestions.
+            </p>
+
+            <a href="{% url 'resume_analysis' %}">
+                Analyze Resume →
+            </a>
+
+        </div>
+
+
+        <!-- ==================================================
+             AI MOCK INTERVIEW
+             ================================================== -->
+
+        <div class="card">
+
+            <div class="card-icon">🤖</div>
+
+            <h2>AI Mock Interview</h2>
+
+            <p>
+                Practice interview questions
+                and receive AI-powered feedback.
+            </p>
+
+            <!-- FIXED: Opens interview page -->
+            <a href="{% url 'interview_home' %}">
+                Start Interview →
+            </a>
+
+        </div>
+
+
+        <!-- ==================================================
+             PERFORMANCE
+             ================================================== -->
+
+        <div class="card">
+
+            <div class="card-icon">📊</div>
+
+            <h2>Performance</h2>
+
+            <p>
+                Track your interview scores,
+                progress and improvement.
+            </p>
+
+            <!-- FIXED: Opens performance dashboard -->
+            <a href="{% url 'performance_dashboard' %}">
+                View Performance →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOTTOM SECTION -->
+    <div class="bottom-section">
+
+        <!-- AI TIP -->
+        <div class="info-card">
+
+            <h2>💡 AI Career Tip</h2>
+
+            <div class="tip">
+
+                Tailor your resume keywords
+                according to the job description
+                to improve your ATS compatibility.
+
+            </div>
+
+        </div>
+
+
+        <!-- RECENT ACTIVITY -->
+        <div class="info-card">
+
+            <h2>🕐 Recent Activity</h2>
+
+            <div class="activity">
+
+                No activity yet.
+
+                <br><br>
+
+                Upload your resume to start
+                your AI-powered career preparation.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

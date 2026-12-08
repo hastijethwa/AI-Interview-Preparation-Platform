@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Interview Preparation</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        body {
+
+            background: #f4f7fb;
+
+            color: #1f2937;
+
+        }
+
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1100px;
+
+            margin: 40px auto;
+
+        }
+
+
+        /* ==================================================
+           HEADER
+           ================================================== */
+
+        .header {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.06);
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .header h1 {
+
+            color: #23439b;
+
+            font-size: 32px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .header p {
+
+            color: #6b7280;
+
+            font-size: 16px;
+
+        }
+
+
+        /* ==================================================
+           CANDIDATE CARD
+           ================================================== */
+
+        .candidate-card {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.06);
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .section-title {
+
+            color: #23439b;
+
+            font-size: 21px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .candidate-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+        }
+
+
+        .info-box {
+
+            background: #f7f9fc;
+
+            padding: 18px;
+
+            border-radius: 12px;
+
+        }
+
+
+        .info-label {
+
+            font-size: 12px;
+
+            color: #6b7280;
+
+            text-transform: uppercase;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .info-value {
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            color: #111827;
+
+        }
+
+
+        /* ==================================================
+           PREPARATION OPTIONS
+           ================================================== */
+
+        .options-card {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.06);
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .category-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+
+        }
+
+
+        .category {
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 14px;
+
+            padding: 20px;
+
+            transition: 0.2s;
+
+        }
+
+
+        .category:hover {
+
+            border-color: #23439b;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        .category h3 {
+
+            color: #23439b;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .category p {
+
+            color: #6b7280;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* ==================================================
+           FORM
+           ================================================== */
+
+        .form-card {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.06);
+
+        }
+
+
+        .form-group {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        label {
+
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        select {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 10px;
+
+            font-size: 15px;
+
+            background: white;
+
+            cursor: pointer;
+
+        }
+
+
+        select:focus {
+
+            outline: none;
+
+            border-color: #23439b;
+
+            box-shadow:
+                0 0 0 2px rgba(35, 67, 155, 0.1);
+
+        }
+
+
+        .button-container {
+
+            margin-top: 25px;
+
+        }
+
+
+        .start-button {
+
+            width: 100%;
+
+            border: none;
+
+            background: #23439b;
+
+            color: white;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+
+        .start-button:hover {
+
+            background: #1c357c;
+
+        }
+
+
+        /* ==================================================
+           NOTICE
+           ================================================== */
+
+        .notice {
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            background: #eef4ff;
+
+            border-left: 4px solid #23439b;
+
+            border-radius: 8px;
+
+            color: #374151;
+
+            font-size: 14px;
+
+        }
+
+
+        /* ==================================================
+           RESUME STATUS
+           ================================================== */
+
+        .resume-status {
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            background: #ecfdf5;
+
+            border-left: 4px solid #10b981;
+
+            border-radius: 8px;
+
+            color: #065f46;
+
+            font-size: 14px;
+
+        }
+
+
+        /* ==================================================
+           ERROR
+           ================================================== */
+
+        .error-message {
+
+            margin-bottom: 20px;
+
+            padding: 15px;
+
+            background: #fef2f2;
+
+            border-left: 4px solid #ef4444;
+
+            border-radius: 8px;
+
+            color: #991b1b;
+
+            font-size: 14px;
+
+        }
+
+
+        /* ==================================================
+           RESPONSIVE
+           ================================================== */
+
+        @media (max-width: 768px) {
+
+            .candidate-grid,
+            .category-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .container {
+
+                width: 95%;
+
+            }
+
+
+            .header h1 {
+
+                font-size: 26px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- ==================================================
+         HEADER
+         ================================================== -->
+
+    <div class="header">
+
+        <h1>
+            🤖 AI Interview Preparation
+        </h1>
+
+        <p>
+
+            Prepare for interviews using
+            AI-powered questions based on
+            your resume and selected job role.
+
+        </p>
+
+    </div>
+
+
+    <!-- ==================================================
+         CANDIDATE PROFILE
+         ================================================== -->
+
+    <div class="candidate-card">
+
+        <h2 class="section-title">
+
+            👤 Candidate Profile
+
+        </h2>
+
+
+        <div class="candidate-grid">
+
+
+            <!-- Candidate -->
+
+            <div class="info-box">
+
+                <div class="info-label">
+
+                    Candidate
+
+                </div>
+
+                <div class="info-value">
+
+                    {{ candidate_name }}
+
+                </div>
+
+            </div>
+
+
+            <!-- Target Role -->
+
+            <div class="info-box">
+
+                <div class="info-label">
+
+                    Target Role
+
+                </div>
+
+                <div class="info-value">
+
+                    {{ job_role }}
+
+                </div>
+
+            </div>
+
+
+            <!-- Preparation Type -->
+
+            <div class="info-box">
+
+                <div class="info-label">
+
+                    Preparation Type
+
+                </div>
+
+                <div class="info-value">
+
+                    AI Powered
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- Resume Status -->
+
+        {% if resume %}
+
+        <div class="resume-status">
+
+            ✅ Resume successfully loaded
+            for interview preparation.
+
+        </div>
+
+        {% else %}
+
+        <div class="notice">
+
+            ⚠️ No analyzed resume is currently connected.
+            Please analyze a resume first.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ==================================================
+         INTERVIEW CATEGORIES
+         ================================================== -->
+
+    <div class="options-card">
+
+
+        <h2 class="section-title">
+
+            🎯 Interview Categories
+
+        </h2>
+
+
+        <div class="category-grid">
+
+
+            <!-- Technical -->
+
+            <div class="category">
+
+                <h3>
+
+                    💻 Technical Interview
+
+                </h3>
+
+                <p>
+
+                    Practice technical questions
+                    related to programming, databases,
+                    machine learning, AI and other
+                    skills required for your role.
+
+                </p>
+
+            </div>
+
+
+            <!-- HR -->
+
+            <div class="category">
+
+                <h3>
+
+                    👔 HR Interview
+
+                </h3>
+
+                <p>
+
+                    Practice common HR questions
+                    such as introduction, strengths,
+                    weaknesses, career goals and
+                    teamwork.
+
+                </p>
+
+            </div>
+
+
+            <!-- Resume -->
+
+            <div class="category">
+
+                <h3>
+
+                    📄 Resume-Based Questions
+
+                </h3>
+
+                <p>
+
+                    Get questions generated from
+                    your projects, technical skills,
+                    education and experience mentioned
+                    in your resume.
+
+                </p>
+
+            </div>
+
+
+            <!-- Situational -->
+
+            <div class="category">
+
+                <h3>
+
+                    🧠 Situational Questions
+
+                </h3>
+
+                <p>
+
+                    Practice real-world workplace
+                    scenarios and behavioral questions
+                    designed to test your problem-solving
+                    abilities.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         PREPARATION SETTINGS
+         ================================================== -->
+
+    <div class="form-card">
+
+
+        <h2 class="section-title">
+
+            ⚙️ Preparation Settings
+
+        </h2>
+
+
+        <form
+            method="POST"
+            action="{% url 'generate_interview' %}"
+        >
+
+            {% csrf_token %}
+
+
+            <!-- ==================================================
+                 TARGET JOB ROLE
+                 ================================================== -->
+
+            <div class="form-group">
+
+                <label for="job_role">
+
+                    🎯 Target Job Role
+
+                </label>
+
+
+                <select
+                    id="job_role"
+                    name="job_role"
+                    required
+                >
+
+                    <option
+                        value="Data Analyst"
+                        {% if job_role == "Data Analyst" %}
+                            selected
+                        {% endif %}
+                    >
+
+                        Data Analyst
+
+                    </option>
+
+
+                    <option
+                        value="Data Scientist"
+                        {% if job_role == "Data Scientist" %}
+                            selected
+                        {% endif %}
+                    >
+
+                        Data Scientist
+
+                    </option>
+
+
+                    <option
+                        value="AI/ML Engineer"
+                        {% if job_role == "AI/ML Engineer" %}
+                            selected
+                        {% endif %}
+                    >
+
+                        AI / ML Engineer
+
+                    </option>
+
+
+                    <option
+                        value="Python Developer"
+                        {% if job_role == "Python Developer" %}
+                            selected
+                        {% endif %}
+                    >
+
+                        Python Developer
+
+                    </option>
+
+
+                    <option
+                        value="Web Developer"
+                        {% if job_role == "Web Developer" %}
+                            selected
+                        {% endif %}
+                    >
+
+                        Web Developer
+
+                    </option>
+
+
+                    <option
+                        value="Software Developer"
+                        {% if job_role == "Software Developer" %}
+                            selected
+                        {% endif %}
+                    >
+
+                        Software Developer
+
+                    </option>
+
+
+                    <option
+                        value="Machine Learning Engineer"
+                        {% if job_role == "Machine Learning Engineer" %}
+                            selected
+                        {% endif %}
+                    >
+
+                        Machine Learning Engineer
+
+                    </option>
+
+
+                    <option
+                        value="Other"
+                        {% if job_role == "Other" %}
+                            selected
+                        {% endif %}
+                    >
+
+                        Other
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ==================================================
+                 INTERVIEW CATEGORY
+                 ================================================== -->
+
+            <div class="form-group">
+
+                <label for="category">
+
+                    🎯 Interview Category
+
+                </label>
+
+
+                <select
+                    id="category"
+                    name="category"
+                    required
+                >
+
+                    <option
+                        value="technical"
+                    >
+
+                        Technical Interview
+
+                    </option>
+
+
+                    <option
+                        value="hr"
+                    >
+
+                        HR Interview
+
+                    </option>
+
+
+                    <option
+                        value="resume"
+                    >
+
+                        Resume-Based Interview
+
+                    </option>
+
+
+                    <option
+                        value="situational"
+                    >
+
+                        Situational Interview
+
+                    </option>
+
+
+                    <option
+                        value="mixed"
+                    >
+
+                        Mixed Interview
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ==================================================
+                 NUMBER OF QUESTIONS
+                 ================================================== -->
+
+            <div class="form-group">
+
+                <label for="question_count">
+
+                    🔢 Number of Questions
+
+                </label>
+
+
+                <select
+                    id="question_count"
+                    name="question_count"
+                    required
+                >
+
+                    <option value="5">
+
+                        5 Questions
+
+                    </option>
+
+
+                    <option
+                        value="10"
+                        selected
+                    >
+
+                        10 Questions
+
+                    </option>
+
+
+                    <option value="15">
+
+                        15 Questions
+
+                    </option>
+
+
+                    <option value="20">
+
+                        20 Questions
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ==================================================
+                 ERROR MESSAGE
+                 ================================================== -->
+
+            {% if generation_error and generation_error != True %}
+
+            <div class="error-message">
+
+                ⚠️ {{ generation_error }}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- ==================================================
+                 START BUTTON
+                 ================================================== -->
+
+            <div class="button-container">
+
+                <button
+                    type="submit"
+                    class="start-button"
+                >
+
+                    🚀 Start Interview Preparation
+
+                </button>
+
+            </div>
+
+
+        </form>
+
+
+        <!-- ==================================================
+             NOTICE
+             ================================================== -->
+
+        <div class="notice">
+
+            💡 Questions will be generated using your
+            uploaded resume and selected job role.
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
